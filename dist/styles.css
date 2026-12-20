@@ -720,3 +720,16 @@ footer p {
   .rail a {justify-content:flex-start}
   .rail a+a {border-left:0}
 }
+
+/* Keep the longer hero headline readable at every viewport. */
+.hero-copy h1 {
+  font-size: clamp(2.65rem, 4.15vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+@media (max-width: 740px) {
+  .hero-copy h1 {
+    font-size: clamp(2.35rem, 8.5vw, 3.75rem);
+  }
+}
