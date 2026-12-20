@@ -790,3 +790,5 @@ footer p {
 .hero-copy .actions .hero-secondary:hover {background:#164838;border-color:#fff}
 @media (min-width:741px) {.hero-copy {max-width:100%}.hero-copy h1 {max-width:780px}}
 @media (max-width:740px) {.hero-copy .actions {align-items:stretch;flex-direction:column;max-width:420px}.hero-copy .actions .button {width:100%;white-space:normal}}
+
+@media(min-width:741px){.solar-products{grid-template-columns:repeat(3,minmax(0,1fr))}}.product .button{margin-top:12px}.detail-hero{background:#073b32;color:white}.detail-hero img{width:100%;border-radius:16px}.detail-copy{max-width:800px}.detail-copy h2{margin-top:36px}.detail-copy li{margin:10px 0}.detail-copy details{padding:18px 0;border-bottom:1px solid #ddd}.detail-copy summary{cursor:pointer;font-weight:700}

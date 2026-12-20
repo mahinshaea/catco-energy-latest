@@ -13,19 +13,6 @@ document.addEventListener("keydown", (event) => {
     toggle.focus();
   }
 });
-const more = document.querySelector("#more");
-more.addEventListener("click", () => {
-  const expanded = more.getAttribute("aria-expanded") !== "true";
-  document
-    .querySelectorAll("[data-extra]")
-    .forEach((card) => (card.hidden = !expanded));
-  more.setAttribute("aria-expanded", String(expanded));
-  more.textContent = expanded
-    ? "Show featured products"
-    : "View all 8 products";
-  if (expanded) document.querySelector("[data-extra] a").focus();
-  else document.querySelector("#products").scrollIntoView();
-});
 document.querySelector("#year").textContent = new Date().getFullYear();
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const observer = new IntersectionObserver(
