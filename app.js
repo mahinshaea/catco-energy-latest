@@ -78,3 +78,66 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
     );
   });
 }
+
+/* Solar savings calculator */
+(() => {
+  const form = document.querySelector("#solar-estimate-form");
+  if (!form) return;
+  const byId = id => document.getElementById(id);
+  const money = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
+  const num = new Intl.NumberFormat("en-IN",{maximumFractionDigits:1});
+  const ids = ["solar-savings","solar-size","solar-annual","solar-cost","solar-payback","solar-generation","solar-remaining","solar-reduction"];
+  let estimate = null, lastMessage = "", timer;
+  function compute(bill,period,tariff,fixed,yieldPerKw,usable,costPerKw) {
+    const monthly = bill / period, variable = monthly - fixed;
+    const units = variable / tariff;
+    const size = Math.ceil(units / yieldPerKw * 2) / 2;
+    const generation = size * yieldPerKw;
+    const savings = Math.min(variable,generation * usable / 100 * tariff);
+    const annual = savings * 12, cost = size * costPerKw;
+    return {monthly,size,generation,savings,annual,cost,remaining:monthly-savings,years:annual>0?cost/annual:null,reduction:savings/monthly*100};
+  }
+  function update() {
+    const inputs = ["bill","period","tariff","fixed","yield","usable","cost"].map(name => form.elements.namedItem(name));
+    const values = inputs.map(field => field.value.trim()===""?NaN:Number(field.value));
+    const valid = inputs.every(field => field.validity.valid) && values.every(Number.isFinite) && [1,2].includes(values[1]);
+    const error = byId("solar-error"), button = byId("solar-request");
+    clearTimeout(timer);
+    if (!valid || values[3] >= values[0] / values[1]) {
+      estimate = null;
+      ids.forEach(id => {byId(id).textContent="—";});
+      byId("solar-meter").style.width="0%";
+      error.textContent=valid?"Monthly fixed charges must be lower than the average monthly bill.":"Enter valid amounts within the input ranges.";
+      button.disabled=true;
+      byId("solar-status").textContent="";
+      return;
+    }
+    error.textContent="";
+    const e = estimate = compute(...values);
+    const outputs = [money.format(e.savings),num.format(e.size)+" kW",money.format(e.annual),money.format(e.cost),e.years===null?"Not estimated":num.format(e.years)+" years",num.format(e.generation)+" units",money.format(e.remaining),num.format(e.reduction)+"% estimated bill reduction"];
+    ids.forEach((id,i)=>{byId(id).textContent=outputs[i];});
+    byId("solar-meter").style.width=e.reduction+"%";
+    button.disabled=false;
+    timer=setTimeout(()=>{byId("solar-status").textContent="Estimated "+num.format(e.size)+" kilowatt system, with "+money.format(e.savings)+" monthly savings.";},350);
+  }
+  form.addEventListener("input",update);
+  form.addEventListener("change",update);
+  form.addEventListener("submit",event=>event.preventDefault());
+  byId("solar-request").addEventListener("click",()=>{
+    if (!estimate) return;
+    const enquiry=document.querySelector("#catco-enquiry");
+    if (!enquiry) return;
+    const e=estimate, message=enquiry.elements.namedItem("message"), interest=enquiry.elements.namedItem("interest");
+    const summary="Solar calculator estimate (illustrative): monthly bill "+money.format(e.monthly)+"; suggested on-grid system "+num.format(e.size)+" kW; potential monthly savings "+money.format(e.savings)+". Please arrange a site visit and confirm a suitable system and quotation.";
+    const original=(lastMessage?message.value.replace(lastMessage,""):message.value).trim();
+    if (original.length+summary.length+2>message.maxLength) {byId("solar-status").textContent="Your enquiry message is full. Please edit it before adding the estimate.";location.hash="contact";message.focus();return;}
+    message.value=(original?original+"\n\n":"")+summary;
+    lastMessage=summary;
+    if (!interest.value) interest.value="On-Grid Solar";
+    message.dispatchEvent(new Event("input",{bubbles:true}));
+    interest.dispatchEvent(new Event("input",{bubbles:true}));
+    location.hash="contact";
+    enquiry.elements.namedItem("name").focus({preventScroll:true});
+  });
+  update();
+})();
