@@ -771,3 +771,13 @@ footer p {
 @media (max-width:740px) {.estimator-grid {grid-template-columns:1fr}.estimator-controls,.estimator-results {padding:22px}}
 @media (max-width:380px) {.estimator-controls,.estimator-results {padding:16px}.estimator-input-row,.estimator-field-grid {grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce) {.estimator-meter span {transition:none}}
+
+/* Full-width photographic hero, without the separate solar panel card. */
+@media (min-width: 741px) {
+  .hero-inner {grid-template-columns:minmax(0,1fr);column-gap:0}
+  .hero-copy {max-width:min(100%,780px)}
+  .hero-copy h1 {font-size:clamp(3rem,5.1vw,5.4rem);max-width:100%;text-wrap:balance}
+}
+@media (max-width: 740px) {
+  .hero-inner {padding-block:42px 64px}
+}
