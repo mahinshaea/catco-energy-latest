@@ -63,7 +63,7 @@
           <a href="#about">About</a><a href="#products">Products</a
           ><a href="#services">Services</a
           ><a href="#solar-benefits">Why solar?</a
-          ><a class="navcta" href="#contact">Contact us</a>
+          ><a href="#solar-calculator">Calculator</a><a class="navcta" href="#contact">Contact us</a>
         </nav>
       </div>
       <div id="progress"></div>
@@ -81,7 +81,7 @@
             <div class="actions">
               <a class="button gold" href="#contact"
                 >Get a Free Site Visit &amp; Estimate</a
-              ><a class="textlink" href="#products">Explore Our Solutions</a>
+              ><a class="textlink" href="#solar-calculator">Calculate Your Savings</a>
             </div>
           </div>
           <div class="hero-art">
@@ -553,6 +553,55 @@
             </p>
           </li>
         </ul>
+      </section>
+      <section id="solar-calculator" class="solar-estimator" aria-labelledby="calculator-heading">
+        <div class="wrap slab">
+          <div class="eyebrow"><i></i> Solar savings calculator</div>
+          <h2 id="calculator-heading">How much could you save with solar?</h2>
+          <p class="estimator-intro">Enter your electricity bill to explore a rooftop on-grid solar system for your home.</p>
+          <div class="estimator-grid">
+            <form id="solar-estimate-form" class="estimator-controls">
+              <label for="solar-bill">Electricity bill (₹)</label>
+              <div class="estimator-input-row">
+                <input id="solar-bill" name="bill" type="number" inputmode="decimal" min="1" max="1000000" step="any" value="3000" required />
+                <select name="period" aria-label="Billing period">
+                  <option value="1">Monthly</option><option value="2">Every 2 months</option>
+                </select>
+              </div>
+              <p class="estimator-hint">Use an average bill for a more useful estimate.</p>
+              <details class="estimator-assumptions">
+                <summary>Adjust calculation assumptions</summary>
+                <p class="estimator-hint">Illustrative inputs, not current tariffs or CATCO quotations. Adjust these using your bill and site estimate.</p>
+                <div class="estimator-field-grid">
+                  <label>Electricity cost (₹/unit)<input name="tariff" type="number" min="0.1" max="100" step="any" value="8" required /></label>
+                  <label>Fixed charges per month (₹)<input name="fixed" type="number" min="0" max="1000000" step="any" value="200" required /></label>
+                  <label>Monthly generation (units/kW)<input name="yield" type="number" min="1" max="250" step="any" value="105" required /></label>
+                  <label>Solar energy used on site (%)<input name="usable" type="number" min="0" max="100" step="any" value="75" required /></label>
+                  <label class="estimator-full">Installed system cost (₹/kW)<input name="cost" type="number" min="1" max="1000000" step="any" value="60000" required /></label>
+                </div>
+              </details>
+              <p id="solar-error" class="estimator-error" role="status" aria-live="polite"></p>
+              <noscript><p>Enable JavaScript to estimate savings, or contact CATCO for a site assessment.</p></noscript>
+            </form>
+            <div class="estimator-results">
+              <p class="estimator-label">Potential monthly savings</p>
+              <p class="estimator-big" id="solar-savings">—</p>
+              <div class="estimator-meter" aria-hidden="true"><span id="solar-meter"></span></div>
+              <p class="estimator-meter-text" id="solar-reduction">—</p>
+              <dl class="estimator-metrics">
+                <div><dt>Estimated system size</dt><dd id="solar-size">—</dd></div>
+                <div><dt>Annual savings</dt><dd id="solar-annual">—</dd></div>
+                <div><dt>Illustrative installation cost</dt><dd id="solar-cost">—</dd></div>
+                <div><dt>Simple payback period</dt><dd id="solar-payback">—</dd></div>
+                <div><dt>Monthly generation</dt><dd id="solar-generation">—</dd></div>
+                <div><dt>Estimated remaining bill</dt><dd id="solar-remaining">—</dd></div>
+              </dl>
+              <p class="estimator-sr" id="solar-status" role="status" aria-live="polite"></p>
+              <button type="button" class="button gold estimator-cta" id="solar-request" disabled>Get a Free Site Visit &amp; Estimate</button>
+              <p class="estimator-note">Illustrative estimates for on-grid solar. Actual results depend on roof conditions, shading, tariffs, consumption and regulations. Fixed charges remain payable. Excludes export credits, subsidies, batteries, financing, degradation and maintenance. Final sizing and pricing require a site assessment.</p>
+            </div>
+          </div>
+        </div>
       </section>
       <section class="banner">
         <div class="wrap slab">
