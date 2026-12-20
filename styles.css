@@ -781,3 +781,12 @@ footer p {
 @media (max-width: 740px) {
   .hero-inner {padding-block:42px 64px}
 }
+
+/* Hero's three primary actions: one row where space allows, stacked on phones. */
+.hero-copy h1 {max-width:780px}
+.hero-copy .actions {margin-top:clamp(24px,3vw,38px);gap:12px;align-items:center}
+.hero-copy .actions .button {min-height:50px;padding:12px 18px;text-align:center;line-height:1.35;border:1px solid transparent}
+.hero-copy .actions .hero-secondary {color:#fff;border-color:#e1eae0b3;background:#0a33267a}
+.hero-copy .actions .hero-secondary:hover {background:#164838;border-color:#fff}
+@media (min-width:741px) {.hero-copy {max-width:100%}.hero-copy h1 {max-width:780px}}
+@media (max-width:740px) {.hero-copy .actions {align-items:stretch;flex-direction:column;max-width:420px}.hero-copy .actions .button {width:100%;white-space:normal}}
